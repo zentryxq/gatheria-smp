@@ -40,12 +40,19 @@ header div{flex:1;min-width:0;line-height:1.3}header small{display:block;color:v
 #menu button.item{display:block;flex:none;width:100%;text-align:left;background:none;border:0;color:var(--fg);font:600 16px Inter,sans-serif;padding:13px 12px;border-radius:10px;cursor:pointer}
 #menu button.item.on{background:var(--soft);color:var(--acc)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stats .card{margin:0}.stats .in{padding:12px}
-.av{width:80px;height:80px;border-radius:18px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font:700 36px var(--px)}
+.av{width:80px;height:80px;border-radius:18px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font:800 36px Inter,system-ui,sans-serif}
+.plain{font-family:Inter,system-ui,sans-serif;font-weight:800}
+.dc{display:inline-flex;align-items:center;gap:6px;width:auto;padding:0 12px;text-decoration:none;color:var(--fg);font:600 14px Inter,system-ui,sans-serif;flex:none}
+.dc svg{width:22px;height:22px;fill:#5865f2}
+#menu .mfoot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;padding-bottom:env(safe-area-inset-bottom,0px);display:flex;flex-direction:column;gap:12px}
+.muser{display:flex;gap:12px;align-items:center;min-width:0}
+.muser .av2{flex:none;width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font:800 20px Inter,system-ui,sans-serif}
+.muser div:last-child{min-width:0;font-family:Inter,system-ui,sans-serif}.muser b{display:block;overflow-wrap:anywhere}.muser small{display:block;color:var(--mut);overflow-wrap:anywhere}
 .row{display:flex;flex-wrap:wrap;gap:10px}.row .btn{flex:1 1 90px;width:auto}
 summary{cursor:pointer;font-weight:600}dd{margin:0 0 12px;white-space:pre-wrap}dt{color:var(--mut)}
 </style>
 <main>
-<header><button class="ic" id="burger" aria-label="Menu">☰</button><div><b id="title">Gatheria SMP</b><small id="subtitle">Private community</small></div><button class="ic" id="bell" aria-label="Notifications" hidden>🔔<i id="count" hidden></i></button></header>
+<header><button class="ic" id="burger" aria-label="Menu">☰</button><div><b id="title">Gatheria SMP</b><small id="subtitle">Private community</small></div><a class="ic dc" id="dc" href="https://discord.gg/QVyxF2kuSM" target="_blank" rel="noopener" aria-label="Join our Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join</span></a><button class="ic" id="bell" aria-label="Notifications" hidden>🔔<i id="count" hidden></i></button></header>
 <nav id="menu" hidden></nav>
 <p id="msg" class="card in" role="alert" hidden></p>
 <section id="notes" class="card" hidden><div class="in"><h2>Notifications</h2><div id="notelist"></div></div></section>
@@ -130,7 +137,8 @@ function menu(){
 const items=user?[["overview","Overview"],["home","Gatheria SMP"],["account","Account Settings"]]:[["home","Gatheria SMP"],["login","Sign in"]];
 if(staff)items.push(["manage","Manage your server"]);
 const link=([v,t])=>el("button",{className:"item"+(v===current?" on":""),textContent:t,onclick:()=>show(v)});
-$("menu").replaceChildren(button("× Close",()=>$("menu").hidden=true,true),...items.map(link),user?el("p",{className:"mut",textContent:name()}):null||"",user?button("Log out",async()=>{await sb.auth.signOut();location.replace(location.pathname)},true):"");
+const foot=user?el("div",{className:"mfoot"},el("div",{className:"muser"},el("div",{className:"av2",textContent:name()[0].toUpperCase()}),el("div",{},el("b",{textContent:name()}),el("small",{textContent:user.email||""}),el("small",{textContent:user.app_metadata?.provider==="google"?"Signed in with Google":"Email account"}))),button("Log out",async()=>{await sb.auth.signOut();location.replace(location.pathname)},true)):null;
+$("menu").replaceChildren(button("× Close",()=>$("menu").hidden=true,true),...items.map(link),...(foot?[foot]:[]));
 $("menu").hidden=false}
 const name=()=>profile?.username||user?.email||"";
 async function load(u){
@@ -152,7 +160,7 @@ if(ids.length){await sb.from("notifications").update({read:true}).in("id",ids);$
 async function overview(){
 const r=await sb.from("applications").select("status,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(1);
 const a=r.data?.[0];
-$("overview").replaceChildren(el("p",{className:"tag",textContent:"Personal workspace"}),el("h1",{textContent:"Welcome back, "+name()}),el("div",{className:"stripe"}),
+$("overview").replaceChildren(el("p",{className:"tag",textContent:"Personal workspace"}),el("h1",{},"Welcome back, ",el("span",{className:"plain",textContent:name()})),el("div",{className:"stripe"}),
 staff?"":card(el("h3",{textContent:"Your application"}),el("p",{textContent:r.error?"Could not load it. Try again.":!a?"You have not applied yet.":a.status==="pending"?"⏳ Pending, waiting for approval":a.status==="approved"?"✅ Approved! Staff will message you on Discord.":"Not approved. You can apply again."}),a?.status==="approved"?el("a",{className:"btn ghost",href:"https://discord.gg/QVyxF2kuSM",target:"_blank",rel:"noopener",textContent:"Join our Discord"}):null,(!a||a.status==="rejected")?button("Apply to Join",()=>show("f")):null),
 staff?card(el("h3",{textContent:"Gatheria SMP"}),button("Manage your server",()=>show("manage"))):"")}
 function account(){
@@ -163,7 +171,7 @@ const r=await sb.from("profiles").update({username:v}).eq("id",user.id);
 if(r.error)return say(r.error.code==="23505"?"That username is taken.":"Could not save: "+(r.error.message||"")+" ["+(r.error.code||r.status)+"]");
 const first=!profile?.username;profile={username:v};if(first){show("overview");say("Username saved. Welcome, "+v+"!")}else{account();say("Username saved.")}},true);
 $("account").replaceChildren(
-card(el("div",{className:"av",textContent:name()[0].toUpperCase()}),el("p",{className:"mut",textContent:"PERSONAL ACCOUNT"}),el("h2",{textContent:name()}),el("p",{textContent:user.email})),
+card(el("div",{className:"av",textContent:name()[0].toUpperCase()}),el("p",{className:"mut",textContent:"PERSONAL ACCOUNT"}),el("h2",{className:"plain",textContent:name()}),el("p",{textContent:user.email})),
 card(el("h3",{textContent:"Profile information"}),el("label",{},"Username",input),save,el("label",{},"Email address",el("input",{value:user.email,readOnly:true}))),
 card(el("h3",{textContent:"Appearance"}),el("div",{className:"row"},...["light","dark","system"].map(t=>button(t[0].toUpperCase()+t.slice(1),()=>theme(t),true)))))}
 async function manage(){
