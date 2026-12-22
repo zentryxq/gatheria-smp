@@ -206,7 +206,7 @@ if(!first){const c=button("Cancel",()=>{editing=false;draw()},true);c.className=
 usec.append(el("label",{},"New username",el("div",{className:"cnt"},input,count)),el("p",{className:"mut",textContent:"Use 3–16 characters with letters, numbers, or underscores."}),acts)}
 else{const e=button("Edit username",()=>{editing=true;draw()},true);e.className="btn ghost sm";e.prepend(ic("edit"));
 usec.append(el("p",{className:"big",textContent:profile.username}),el("p",{className:"mut",textContent:"Shown on your applications and in the menu."}),e)}
-const esec=el("div",{className:"sec"},el("p",{className:"sh"},ic("mail"),"Email address"),el("p",{className:"mut",textContent:"Your account email."}),el("p",{className:"big",textContent:user.email}),el("p",{className:"mut",textContent:"Used for account authentication."}),el("span",{className:"pill"},ic("lock",16),"Read only"));
+const esec=el("div",{className:"sec"},el("p",{className:"sh"},ic("mail"),"Email address"),el("p",{className:"mut",textContent:"Your account email."}),el("p",{className:"big",textContent:user.email}),el("p",{className:"mut",textContent:"Used for account authentication."}),staff?null:el("span",{className:"pill"},ic("lock",16),"Read only"));
 wrap.replaceChildren(el("div",{className:"hd"},el("span",{className:"ibox"},ic("circle",22)),el("div",{},el("h3",{textContent:"Profile information"}),el("p",{className:"mut",textContent:"Your identity across Terranova SMP."}))),usec,esec)};
 draw();
 $("account").replaceChildren(
