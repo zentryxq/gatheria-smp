@@ -68,7 +68,7 @@ summary{cursor:pointer;font-weight:600}dd{margin:0 0 12px;white-space:pre-wrap}d
 <p class="tag">ABOUT THE SERVER</p><h2>Gatheria SMP</h2>
 <p>A private, application-based whitelist SMP that stays close to vanilla.</p>
 <h3>What we offer</h3><ul><li>Vanilla-friendly survival</li><li>No economy or MMORPG-style plugins</li><li>Whitelisted members only</li></ul>
-<h3>How to join</h3><ol><li>Fill in the application.</li><li>Wait for the staff to review it.</li><li>Once approved, join our Discord for your interview and to send your GCash contribution. It goes toward hosting.</li><li>Get whitelisted and play.</li></ol>
+<h3>How to join</h3><ol><li>Fill in the application.</li><li>Join our Discord and watch for your interview schedule.</li><li>After you pass the interview, your status changes to <b>Approved</b>.</li><li>Open a <b>Payment</b> ticket in Discord to send your GCash contribution. It goes toward hosting.</li><li>Get whitelisted and play.</li></ol>
 <button class="btn apply" data-go="f">Apply to Join</button><a class="btn ghost" href="https://discord.gg/QVyxF2kuSM" target="_blank" rel="noopener">Join our Discord</a><button class="btn ghost" data-go="home">← Back</button></div></section>
 <form id="f" class="card" hidden><div class="in"><button type="button" class="close" data-go="home" aria-label="Close application">×</button><h2>Apply to join</h2>
 <label>Minecraft username *<input required maxlength="16"></label>
@@ -89,7 +89,7 @@ summary{cursor:pointer;font-weight:600}dd{margin:0 0 12px;white-space:pre-wrap}d
 <label>11. What is your previous SMP experience? *<textarea required maxlength="1000"></textarea></label>
 <label>Do you agree to the rules and monthly contribution? *<select required><option value="">Select</option><option>Yes</option><option>No</option></select></label>
 <button class="btn">Submit application</button><button type="button" class="btn" id="x" style="background:none;color:var(--fg);border:1px solid var(--line)">Cancel</button></div></form>
-<p id="done" class="card in" hidden>✅ Application sent! You will get a notification here when staff review it.<a class="btn ghost" style="margin-top:14px" href="https://discord.gg/QVyxF2kuSM" target="_blank" rel="noopener">Join our Discord</a></p>
+<p id="done" class="card in" hidden>✅ Application sent! Join our Discord and watch for your interview schedule. You will get a notification here when staff review it.<a class="btn ghost" style="margin-top:14px" href="https://discord.gg/QVyxF2kuSM" target="_blank" rel="noopener">Join our Discord</a></p>
 <section id="login" class="card" hidden><div class="in"><h2 id="lt">Sign in</h2>
 <button class="btn ghost" id="google">Continue with Google</button>
 <form id="auth"><label id="ulab" hidden>Username<input id="un" pattern="[A-Za-z0-9_]{3,16}" maxlength="16" autocomplete="username"></label>
@@ -161,7 +161,7 @@ async function overview(){
 const r=await sb.from("applications").select("status,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(1);
 const a=r.data?.[0];
 $("overview").replaceChildren(el("p",{className:"tag",textContent:"Personal workspace"}),el("h1",{},"Welcome back, ",el("span",{className:"plain",textContent:name()})),el("div",{className:"stripe"}),
-staff?"":card(el("h3",{textContent:"Your application"}),el("p",{textContent:r.error?"Could not load it. Try again.":!a?"You have not applied yet.":a.status==="pending"?"⏳ Pending, waiting for approval":a.status==="approved"?"✅ Approved! Staff will message you on Discord.":"Not approved. You can apply again."}),a?.status==="approved"?el("a",{className:"btn ghost",href:"https://discord.gg/QVyxF2kuSM",target:"_blank",rel:"noopener",textContent:"Join our Discord"}):null,(!a||a.status==="rejected")?button("Apply to Join",()=>show("f")):null),
+staff?"":card(el("h3",{textContent:"Your application"}),el("p",{textContent:r.error?"Could not load it. Try again.":!a?"You have not applied yet.":a.status==="pending"?"⏳ Pending, waiting for approval":a.status==="approved"?"✅ Approved! Open a Payment ticket in our Discord to get whitelisted.":"Not approved. You can apply again."}),a?.status==="approved"?el("a",{className:"btn ghost",href:"https://discord.gg/QVyxF2kuSM",target:"_blank",rel:"noopener",textContent:"Join our Discord"}):null,(!a||a.status==="rejected")?button("Apply to Join",()=>show("f")):null),
 staff?card(el("h3",{textContent:"Gatheria SMP"}),button("Manage your server",()=>show("manage"))):"")}
 function account(){
 const input=el("input",{value:profile?.username||"",maxLength:16,placeholder:"3–16 letters, numbers or _",ariaLabel:"Username"});
@@ -215,6 +215,6 @@ btn.disabled=false;
 if(r.error)return say(r.error.code==="23505"?"You already have an application. Check its status in Overview.":"Not sent. Please try again.");
 f.reset();myApp="pending";syncApply();show("done")};
 theme();syncApply();
-(async()=>{if(sb){const r=await sb.auth.getSession();if(r.data.session){await load(r.data.session.user);show("overview")}}})();
+(async()=>{if(sb){const back=/[?&]code=|access_token=/.test(location.search+location.hash);const r=await sb.auth.getSession();if(r.data.session){await load(r.data.session.user);if(back){history.replaceState(null,"",location.pathname);show(after||"overview")}}}})();
 
 </script>
