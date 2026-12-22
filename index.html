@@ -108,7 +108,7 @@ summary{cursor:pointer;font-weight:600}dd{margin:0 0 12px;white-space:pre-wrap}d
 const $=i=>document.getElementById(i);
 const cfg=window.GATHERIA||{};
 const sb=cfg.url&&cfg.key&&window.supabase?window.supabase.createClient(cfg.url,cfg.key):null;
-let myApp=null,loadErr="",user=null,profile=null,staff=false,owner=false,notes=[],signup=false,current="home",after=null;
+let ready=false,myApp=null,loadErr="",user=null,profile=null,staff=false,owner=false,notes=[],signup=false,current="home",after=null;
 const VIEWS=["home","about","f","done","login","overview","account","manage","notes"];
 const TITLES={home:["Gatheria SMP","Private community"],about:["About","The server"],f:["Application","Apply to join"],login:["Account","Sign in"],overview:["Personal workspace","Your account"],account:["Account Settings","Manage your personal account"],manage:["Manage your server","Gatheria SMP"],notes:["Notifications","Updates about your application"],done:["Application","Sent"]};
 // build elements with textContent only, so applicant text can never run as code
@@ -116,7 +116,7 @@ function el(tag,props,...kids){const e=Object.assign(document.createElement(tag)
 const card=(...k)=>el("div",{className:"card"},el("div",{className:"in"},...k));
 const button=(text,onclick,ghost)=>el("button",{type:"button",className:ghost?"btn ghost":"btn",textContent:text,onclick});
 function syncApply(){document.querySelectorAll(".apply").forEach(b=>{
-b.hidden=staff;const s=myApp;b.disabled=s==="pending"||s==="approved";
+b.hidden=staff;b.style.visibility=ready?"":"hidden";const s=myApp;b.disabled=s==="pending"||s==="approved";
 b.textContent=s==="pending"?"⏳ Application pending, waiting for approval":s==="approved"?"✅ Application approved":s==="rejected"?"Apply again":"Apply to Join";
 b.style.opacity=b.disabled?".75":""})}
 function say(t){$("msg").textContent=t||"";$("msg").hidden=!t;if(t)scrollTo(0,0)}
@@ -215,6 +215,7 @@ btn.disabled=false;
 if(r.error)return say(r.error.code==="23505"?"You already have an application. Check its status in Overview.":"Not sent. Please try again.");
 f.reset();myApp="pending";syncApply();show("done")};
 theme();syncApply();
-(async()=>{if(sb){const back=/[?&]code=|access_token=/.test(location.search+location.hash);const r=await sb.auth.getSession();if(r.data.session){await load(r.data.session.user);if(back){history.replaceState(null,"",location.pathname);show(after||"overview")}}}})();
+(async()=>{try{if(sb){const back=/[?&]code=|access_token=/.test(location.search+location.hash);const r=await sb.auth.getSession();if(r.data.session){await load(r.data.session.user);if(back){history.replaceState(null,"",location.pathname);show(after||"overview")}}}}catch(e){}ready=true;syncApply()})();
+setTimeout(()=>{ready=true;syncApply()},4000);
 
 </script>
