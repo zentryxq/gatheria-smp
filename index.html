@@ -26,6 +26,8 @@ h1,h2,h3{font-family:var(--px);font-weight:800;line-height:1.2;margin:4px 0 8px}
 .close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--fg);font:24px/1 system-ui,sans-serif;cursor:pointer}
 .btn{display:block;box-sizing:border-box;width:100%;font:600 16px Inter,system-ui,sans-serif;background:var(--acc);color:var(--on);border:0;border-radius:12px;padding:14px;margin-top:12px;cursor:pointer;box-shadow:0 4px 0 #157a57}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #157a57}
+.apply{visibility:hidden;animation:showit 0s 5s forwards}
+@keyframes showit{to{visibility:visible}}
 a.btn{text-align:center;text-decoration:none;font-weight:600}
 .ghost{background:var(--soft);color:var(--fg);box-shadow:0 4px 0 #0008}
 ol,ul{padding-left:20px}
@@ -116,7 +118,7 @@ function el(tag,props,...kids){const e=Object.assign(document.createElement(tag)
 const card=(...k)=>el("div",{className:"card"},el("div",{className:"in"},...k));
 const button=(text,onclick,ghost)=>el("button",{type:"button",className:ghost?"btn ghost":"btn",textContent:text,onclick});
 function syncApply(){document.querySelectorAll(".apply").forEach(b=>{
-b.hidden=staff;b.style.visibility=ready?"":"hidden";const s=myApp;b.disabled=s==="pending"||s==="approved";
+b.hidden=staff;b.style.visibility=ready?"visible":"";const s=myApp;b.disabled=s==="pending"||s==="approved";
 b.textContent=s==="pending"?"⏳ Application pending, waiting for approval":s==="approved"?"✅ Application approved":s==="rejected"?"Apply again":"Apply to Join";
 b.style.opacity=b.disabled?".75":""})}
 function say(t){$("msg").textContent=t||"";$("msg").hidden=!t;if(t)scrollTo(0,0)}
