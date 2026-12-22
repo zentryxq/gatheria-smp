@@ -114,9 +114,11 @@ function show(v){
 say("");$("menu").hidden=true;
 if(["f","overview","account","manage","notes"].includes(v)&&!user){after=v;v="login";if(!sb)say("Sign-in is not set up yet. Add your Supabase values to config.js.")}
 if(v==="manage"&&!staff)v="overview";
+let need=false;if(user&&!profile?.username&&["f","overview","manage","notes"].includes(v)){v="account";need=true}
 current=v;VIEWS.forEach(i=>$(i).hidden=i!==v);
 $("title").textContent=TITLES[v][0];$("subtitle").textContent=TITLES[v][1];
 if(v==="overview")overview();if(v==="account")account();if(v==="manage")manage();if(v==="notes")readNotes();
+if(need)say("Choose a username to continue.");
 scrollTo(0,0)}
 function menu(){
 const items=user?[["overview","Overview"],["home","Gatheria SMP"],["account","Account Settings"]]:[["home","Gatheria SMP"],["login","Sign in"]];
@@ -151,7 +153,7 @@ const save=button("Save username",async()=>{
 const v=input.value.trim();if(!/^[A-Za-z0-9_]{3,16}$/.test(v))return say("Use 3–16 letters, numbers or _.");
 const r=await sb.from("profiles").update({username:v}).eq("id",user.id);
 if(r.error)return say(r.error.code==="23505"?"That username is taken.":"Could not save. Try again.");
-profile={username:v};account();say("Username saved.")},true);
+const first=!profile?.username;profile={username:v};if(first){show("overview");say("Username saved. Welcome, "+v+"!")}else{account();say("Username saved.")}},true);
 $("account").replaceChildren(
 card(el("div",{className:"av",textContent:name()[0].toUpperCase()}),el("p",{className:"mut",textContent:"PERSONAL ACCOUNT"}),el("h2",{textContent:name()}),el("p",{textContent:user.email})),
 card(el("h3",{textContent:"Profile information"}),el("label",{},"Username",input),save,el("label",{},"Email address",el("input",{value:user.email,readOnly:true}))),
