@@ -159,10 +159,11 @@ function menu(){
 const items=user?[["overview","Overview"],["home","Terranova SMP"],["account","Account Settings"]]:[["home","Terranova SMP"],["login","Sign in"]];
 if(staff)items.push(["manage","Manage your server"]);
 const link=([v,t])=>el("button",{className:"item"+(v===current?" on":""),textContent:t,onclick:()=>show(v)});
-const foot=user?el("div",{className:"mfoot"},el("div",{className:"muser"},el("div",{className:"av2",textContent:name()[0].toUpperCase()}),el("div",{},el("b",{textContent:name()}),el("small",{textContent:user.email||""}),el("small",{textContent:user.app_metadata?.provider==="google"?"Signed in with Google":"Email account"}))),button("Log out",async()=>{await sb.auth.signOut();location.replace(location.pathname)},true)):null;
+const foot=user?el("div",{className:"mfoot"},el("div",{className:"muser"},el("div",{className:"av2",textContent:name()[0].toUpperCase()}),el("div",{},el("b",{textContent:name()}),el("small",{textContent:user.email||""}),el("small",{textContent:role()+" · "+(user.app_metadata?.provider==="google"?"Signed in with Google":"Email account")}))),button("Log out",async()=>{await sb.auth.signOut();location.replace(location.pathname)},true)):null;
 $("menu").replaceChildren(button("× Close",()=>$("menu").hidden=true,true),...items.map(link),...(foot?[foot]:[]));
 $("menu").hidden=false}
 const name=()=>profile?.username||user?.email||"";
+const role=()=>owner?"Owner":staff?"Staff member":"Member";
 async function load(u){
 user=u;myApp=null;profile=null;staff=owner=false;notes=[];$("bell").hidden=!u;
 if(!u)return;
@@ -209,7 +210,7 @@ const esec=el("div",{className:"sec"},el("p",{className:"sh"},ic("mail"),"Email 
 wrap.replaceChildren(el("div",{className:"hd"},el("span",{className:"ibox"},ic("circle",22)),el("div",{},el("h3",{textContent:"Profile information"}),el("p",{className:"mut",textContent:"Your identity across Terranova SMP."}))),usec,esec)};
 draw();
 $("account").replaceChildren(
-card(el("div",{className:"av",textContent:name()[0].toUpperCase()}),el("p",{className:"mut",textContent:"PERSONAL ACCOUNT"}),el("h2",{className:"plain",textContent:name()}),el("p",{textContent:user.email}),el("span",{className:"pill g"},ic("shield",16),"Account profile")),
+card(el("div",{className:"av",textContent:name()[0].toUpperCase()}),el("p",{className:"mut",textContent:"PERSONAL ACCOUNT"}),el("h2",{className:"plain",textContent:name()}),el("p",{textContent:user.email}),el("span",{className:"pill g"},ic("shield",16),role())),
 card(wrap),
 card(el("h3",{textContent:"Appearance"}),el("div",{className:"row"},...["light","dark","system"].map(t=>button(t[0].toUpperCase()+t.slice(1),()=>theme(t),true)))))}
 async function manage(){
