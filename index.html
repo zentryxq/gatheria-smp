@@ -129,7 +129,7 @@ summary{cursor:pointer;font-weight:600}
 <script>
 const $=i=>document.getElementById(i);
 const cfg=window.GATHERIA||{};
-const RULES=["No swearing or bad words.","Be good and respectful to everyone.","No griefing, stealing or damaging other players' builds.","No cheating or hacked clients.","Respect other players' territory and listen to staff."];
+const RULES=["Use your real Minecraft and Discord usernames.","Answer honestly and respectfully.","Applications with swear or bad words can't be submitted."];
 const BADW=new RegExp("(?:^|[^a-z])(?:f+u+c+k+[a-z]*|f+u+k+(?:s|ed|ing|er|in)?|f+c+k+(?:s|ed|ing|er|in)?|m+o+t+h+e+r+f+[a-z]*|s+h+i+t+(?:s|ty|ting|head|hole|show)?|b+i+t+c+h+[a-z]*|n+i+g+g+[a-z]*|n+i+b+b+(?:a+|e+r+)s?|a+s{2,}(?:es|hole|holes|hat|clown|wipe)?|a+r+s+e+(?:hole|holes)?|d+i+c+k+(?:s|head|heads)?|c+o+c+k+(?:s|sucker|suckers)?|c+u+n+t+s?|p+u+s+s+(?:y|ies)|w+h+o+r+e+s?|s+l+u+t+s?|b+a+s+t+a+r+d+s?|f+a+g+(?:s|got|gots|gy)?|r+e+t+a+r+d+(?:ed|s)?|p+o+r+n+(?:s|o|hub|ography)?|b+l+o+w+j+o+b+s?|p+u+t+a+(?:n+g+\\s*i+n+a+)?|t+a+n+g+\\s*i+n+a+|g+a+g+o+s?|t+a+r+a+n+t+a+d+o+s?|u+l+o+l+|b+o+b+o+s?|t+a+n+g+a+|p+a+k+y+u+|p+a+k+s+h+e+t+|b+w+i+s+i+t+|p+o+k+p+o+k+|y+a+w+a+|p+i+s+t+i+)(?![a-z])"),BADS=new RegExp("(?:f+u+c+k+|n+i+g+g+(?:a|e+r))"),LEET={"@":"a","4":"a","$":"s","5":"s","1":"i","0":"o","3":"e","+":"t","7":"t"};
 function bad(t){const s=String(t).toLowerCase().replace(/([a-z])!([a-z])/g,"$1i$2").replace(/[@4$5103+7]/g,c=>LEET[c]);return BADW.test(s)||BADS.test(s.replace(/[^a-z]/g,""))}
 const BADMSG="You can't submit because you used swear or bad words. Please remove them and try again.";
@@ -191,7 +191,7 @@ if(ids.length){await sb.from("notifications").update({read:true}).in("id",ids);$
 async function overview(){
 const r=await sb.from("applications").select("status,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(1);
 const a=r.data?.[0];
-$("overview").replaceChildren(card(el("h3",{textContent:"📜 Server rules"}),el("ol",{style:"margin:8px 0 0;padding-left:20px"},...RULES.map(x=>el("li",{textContent:x})))),el("h1",{},"Welcome back, ",el("span",{className:"plain",textContent:name()})),el("div",{className:"stripe"}),
+$("overview").replaceChildren(card(el("h3",{textContent:"📜 Application rules"}),el("ol",{style:"margin:8px 0 0;padding-left:20px"},...RULES.map(x=>el("li",{textContent:x})))),el("h1",{},"Welcome back, ",el("span",{className:"plain",textContent:name()})),el("div",{className:"stripe"}),
 staff?"":card(el("h3",{textContent:"Your application"}),el("p",{textContent:r.error?"Could not load it. Try again.":!a?"You have not applied yet.":a.status==="pending"?"⏳ Pending, waiting for approval":a.status==="approved"?"✅ Approved! Open a Payment ticket in our Discord to get whitelisted.":"Not approved. You can apply again after 1 minute."}),a?.status==="approved"?el("a",{className:"btn ghost",href:"https://discord.gg/QVyxF2kuSM",target:"_blank",rel:"noopener",textContent:"Join our Discord"}):null,(!a||a.status==="rejected")?button("Apply to Join",()=>show("f")):null),
 staff?card(el("h3",{textContent:"Terranova SMP"}),button("Manage your server",()=>show("manage"))):"")}
 function account(){
