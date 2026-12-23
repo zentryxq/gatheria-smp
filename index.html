@@ -138,7 +138,7 @@ const ic=(n,s)=>{const e=document.createElement("span");e.style.display="inline-
 const sb=cfg.url&&cfg.key&&window.supabase?window.supabase.createClient(cfg.url,cfg.key):null;
 let ready=false,myApp=null,loadErr="",user=null,profile=null,staff=false,owner=false,notes=[],signup=false,current="home",after=null;
 const VIEWS=["home","about","rules","f","done","login","overview","account","manage","notes"];
-const TITLES={home:["Terranova SMP","Private community"],about:["About","The server"],rules:["Rules","Be good, have fun"],f:["Application","Apply to join"],login:["Account","Sign in"],overview:["Personal workspace","Your account"],account:["Account Settings","Manage your personal account"],manage:["Manage your server","Terranova SMP"],notes:["Notifications","Updates about your application"],done:["Application","Sent"]};
+const TITLES={home:["Terranova SMP","Private community"],about:["About","The server"],rules:["Rules","Be good, have fun"],f:["Application","Apply to join"],login:["Account","Sign in"],overview:["Overview","Your account"],account:["Account Settings","Manage your personal account"],manage:["Manage your server","Terranova SMP"],notes:["Notifications","Updates about your application"],done:["Application","Sent"]};
 // build elements with textContent only, so applicant text can never run as code
 function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null));return e}
 const card=(...k)=>el("div",{className:"card"},el("div",{className:"in"},...k));
@@ -191,7 +191,7 @@ if(ids.length){await sb.from("notifications").update({read:true}).in("id",ids);$
 async function overview(){
 const r=await sb.from("applications").select("status,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(1);
 const a=r.data?.[0];
-$("overview").replaceChildren(card(el("h3",{textContent:"📜 Server rules"}),el("ol",{style:"margin:8px 0 0;padding-left:20px"},...RULES.map(x=>el("li",{textContent:x})))),el("p",{className:"tag",textContent:"Personal workspace"}),el("h1",{},"Welcome back, ",el("span",{className:"plain",textContent:name()})),el("div",{className:"stripe"}),
+$("overview").replaceChildren(card(el("h3",{textContent:"📜 Server rules"}),el("ol",{style:"margin:8px 0 0;padding-left:20px"},...RULES.map(x=>el("li",{textContent:x})))),el("h1",{},"Welcome back, ",el("span",{className:"plain",textContent:name()})),el("div",{className:"stripe"}),
 staff?"":card(el("h3",{textContent:"Your application"}),el("p",{textContent:r.error?"Could not load it. Try again.":!a?"You have not applied yet.":a.status==="pending"?"⏳ Pending, waiting for approval":a.status==="approved"?"✅ Approved! Open a Payment ticket in our Discord to get whitelisted.":"Not approved. You can apply again after 1 minute."}),a?.status==="approved"?el("a",{className:"btn ghost",href:"https://discord.gg/QVyxF2kuSM",target:"_blank",rel:"noopener",textContent:"Join our Discord"}):null,(!a||a.status==="rejected")?button("Apply to Join",()=>show("f")):null),
 staff?card(el("h3",{textContent:"Terranova SMP"}),button("Manage your server",()=>show("manage"))):"")}
 function account(){
