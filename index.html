@@ -220,7 +220,7 @@ $("overview").replaceChildren(card(el("h3",{textContent:"📜 Application rules"
 staff?"":card(el("h3",{textContent:"Your application"}),el("p",{textContent:r.error?"Could not load it. Try again.":!a?"You have not applied yet.":a.status==="pending"?"⏳ Pending, waiting for approval":a.status==="approved"?"✅ Approved! Open a Payment ticket in our Discord to get whitelisted.":"Not approved. You can apply again after 1 minute."}),a?.status==="approved"?el("a",{className:"btn ghost",href:"https://discord.gg/QVyxF2kuSM",target:"_blank",rel:"noopener",textContent:"Join our Discord"}):null,(!a||a.status==="rejected")?button("Apply to Join",()=>show("home")):null),
 staff?card(el("h3",{textContent:"Terranova SMP"}),button("Manage your server",()=>show("manage"))):"")}
 function account(){
-const first=!profile?.username;let editing=first;
+const first=!profile?.username;let editing=first,changing=false;
 const wrap=el("div",{});
 const draw=()=>{
 const usec=el("div",{className:"sec"},el("p",{className:"sh"},ic("user"),"Username"),el("p",{className:"mut",textContent:"Your public account identifier."}));
@@ -241,7 +241,20 @@ usec.append(el("label",{},"New username",el("div",{className:"cnt"},input,count)
 else{const e=button("Edit username",()=>{editing=true;draw()},true);e.className="btn ghost sm";e.prepend(ic("edit"));
 usec.append(el("p",{className:"big",textContent:profile.username}),el("p",{className:"mut",textContent:"Shown on your applications and in the menu."}),e)}
 const esec=el("div",{className:"sec"},el("p",{className:"sh"},ic("mail"),"Email address"),el("p",{className:"mut",textContent:"Your account email."}),el("p",{className:"big",textContent:user.email}),el("p",{className:"mut",textContent:"Used for account authentication."}),staff?null:el("span",{className:"pill"},ic("lock",16),"Read only"));
-wrap.replaceChildren(el("div",{className:"hd"},el("span",{className:"ibox"},ic("circle",22)),el("div",{},el("h3",{textContent:"Profile information"}),el("p",{className:"mut",textContent:"Your identity across Terranova SMP."}))),usec,esec)};
+const psec=el("div",{className:"sec"},el("p",{className:"sh"},ic("lock",18),"Password"),el("p",{className:"mut",textContent:"Keep your account safe."}));
+if(changing){
+const p1=el("input",{type:"password",minLength:8,autocomplete:"new-password",ariaLabel:"New password"}),p2=el("input",{type:"password",minLength:8,autocomplete:"new-password",ariaLabel:"Confirm new password"});
+const sv=button("Save password",async()=>{
+if(p1.value.length<8)return say("Use at least 8 characters.");
+if(p1.value!==p2.value)return say("The two passwords don't match.");
+sv.disabled=true;const r=await sb.auth.updateUser({password:p1.value,data:{pw_set:true}});sv.disabled=false;
+if(r.error)return say(r.error.message);
+changing=false;draw();say("Password changed.")});
+sv.className="btn sm";sv.prepend(ic("save"));
+const cc=button("Cancel",()=>{changing=false;draw()},true);cc.className="btn ghost sm";cc.prepend(ic("x"));
+psec.append(el("label",{},"New password",p1),el("label",{},"Confirm new password",p2),el("p",{className:"mut",textContent:"Use at least 8 characters."}),el("div",{className:"acts"},sv,cc))}
+else{const cb=button("Change password",()=>{changing=true;draw()},true);cb.className="btn ghost sm";cb.prepend(ic("edit"));psec.append(cb)}
+wrap.replaceChildren(el("div",{className:"hd"},el("span",{className:"ibox"},ic("circle",22)),el("div",{},el("h3",{textContent:"Profile information"}),el("p",{className:"mut",textContent:"Your identity across Terranova SMP."}))),usec,esec,psec)};
 draw();
 $("account").replaceChildren(
 card(el("div",{className:"av",textContent:name()[0].toUpperCase()}),el("p",{className:"mut",textContent:"PERSONAL ACCOUNT"}),el("h2",{className:"plain",textContent:name()}),el("p",{textContent:user.email}),el("span",{className:"pill g"},ic("shield",16),role())),
@@ -313,7 +326,10 @@ $("f").onsubmit=async e=>{e.preventDefault();
 const f=$("f"),btn=f.querySelector("button.btn:not([type=button])");
 const fields=[...f.querySelectorAll("label")].map(l=>{const c=l.querySelector("input,select,textarea");return [l.firstChild.textContent.replace("*","").trim(),c.value.trim(),c.required]});
 if(fields.some(x=>x[2]&&!x[1]))return say("Please answer every question. Blank answers are not accepted.");
-if(fields.some(x=>bad(x[1])))return say(BADMSG,true);
+const hits=fields.filter(x=>bad(x[1])).map(x=>x[0]);
+if(hits.length){const nums=hits.filter(h=>/^\d+\./.test(h)).map(h=>parseInt(h)),names=hits.filter(h=>!/^\d+\./.test(h)).map(h=>h.replace(/\s*\(optional\)/i,""));
+const where=[...(nums.length?[(nums.length>1?"questions ":"question ")+nums.join(", ")]:[]),...names].join(" and ");
+return say("You can't submit because you used swear or bad words in "+where+". Please remove them and try again.",true)}
 const answers=fields.map(x=>[x[0],x[1]]);
 btn.disabled=true;
 const r=await sb.from("applications").insert({answers});
