@@ -69,7 +69,7 @@ summary{cursor:pointer;font-weight:600}
 .nrow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}.nrow p{margin:0;min-width:0}.nrow .btn{flex:none;margin:0;padding:8px 12px;font-size:13px}
 .cp{margin-left:10px;padding:2px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer}
 .logrow{margin:8px 0;padding-top:8px;border-top:1px solid var(--line)}.faq details{border-top:1px solid var(--line);padding:12px 0}.faq p{margin:8px 0 0}
-.danger{background:#e5484d;color:#fff;box-shadow:0 4px 0 #8a1f23}.err{color:#ff8a8f;margin:8px 0 0}dd{margin:0 0 12px;white-space:pre-wrap}dt{color:var(--mut)}
+.danger{background:#e5484d;color:#fff;box-shadow:0 4px 0 #8a1f23}.err{color:#ff8a8f;margin:8px 0 0}#msg.bad{background:#e5484d;border-color:#ffb3b6;color:#fff;font-weight:700;box-shadow:0 5px 0 #8a1f23}.xdel{flex:none;background:none;border:1px solid var(--line);color:#ff8a8f;border-radius:10px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}.logrow{display:flex;gap:10px;align-items:center;justify-content:space-between}.logrow>span{min-width:0}dd{margin:0 0 12px;white-space:pre-wrap}dt{color:var(--mut)}
 </style>
 <main>
 <header><button class="ic" id="burger" aria-label="Menu">☰</button><div><b id="title">Terranova SMP</b><small id="subtitle">Private community</small></div><button class="ic" id="bell" aria-label="Notifications" hidden>🔔<i id="count" hidden></i></button><a class="ic dc" id="dc" href="https://discord.gg/QVyxF2kuSM" target="_blank" rel="noopener" aria-label="Join our Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join</span></a></header>
@@ -124,12 +124,17 @@ summary{cursor:pointer;font-weight:600}
 <button class="btn">Submit application</button><button type="button" class="btn" id="x" style="background:none;color:var(--fg);border:1px solid var(--line)">Cancel</button></div></form>
 <p id="done" class="card in" hidden>✅ Application sent! Join our Discord and watch for your interview schedule. You will get a notification here when staff review it.<a class="btn ghost" style="margin-top:14px" href="https://discord.gg/QVyxF2kuSM" target="_blank" rel="noopener">Join our Discord</a></p>
 <section id="login" class="card" hidden><div class="in"><h2 id="lt">Sign in</h2>
-<button class="btn ghost" id="google">Continue with Google</button>
 <form id="auth"><label id="ulab" hidden>Username<input id="un" pattern="[A-Za-z0-9_]{3,16}" maxlength="16" autocomplete="username"></label>
 <label>Email<input id="em" type="email" required autocomplete="email"></label>
 <label>Password<input id="pw" type="password" required minlength="8" autocomplete="current-password"></label>
 <button class="btn" id="go">Sign in</button></form>
+<button class="btn ghost" id="forgot" type="button">Forgot password?</button>
 <button class="btn ghost" id="swap">Create an account</button></div></section>
+<section id="newpw" class="card" hidden><div class="in"><h2>Create your password</h2>
+<p class="mut">Everyone needs a password. Choose one with at least 8 characters.</p>
+<form id="npf"><label>Password<input id="np1" type="password" required minlength="8" autocomplete="new-password"></label>
+<label>Confirm password<input id="np2" type="password" required minlength="8" autocomplete="new-password"></label>
+<button class="btn">Save password</button></form></div></section>
 <section id="overview" hidden></section>
 <section id="account" hidden></section>
 <section id="manage" hidden></section>
@@ -154,9 +159,9 @@ const ic=(n,s)=>{const e=document.createElement("span");e.style.display="inline-
 const sb=cfg.url&&cfg.key&&window.supabase?window.supabase.createClient(cfg.url,cfg.key):null;
 async function weekCount(){try{if(!sb)return;const r=await sb.rpc("applied_this_week");const n=Number(r.data);const e=document.getElementById("wk");if(e&&!r.error&&n>0)e.textContent="📈 "+n+" applied this week"}catch(e){}}
 weekCount();
-let ready=false,myApp=null,loadErr="",user=null,profile=null,staff=false,owner=false,notes=[],signup=false,current="home",after=null;
-const VIEWS=["home","about","rules","f","done","login","overview","account","manage","notes"];
-const TITLES={home:["Terranova SMP","Private community"],about:["About","The server"],rules:["Rules","Be good, have fun"],f:["Application","Apply to join"],login:["Account","Sign in"],overview:["Overview","Your account"],account:["Account Settings","Manage your personal account"],manage:["Manage your server","Terranova SMP"],notes:["Notifications","Updates about your application"],done:["Application","Sent"]};
+let recovering=/type=recovery/.test(location.hash+location.search),ready=false,myApp=null,loadErr="",user=null,profile=null,staff=false,owner=false,notes=[],signup=false,current="home",after=null;
+const VIEWS=["home","about","rules","f","done","login","newpw","overview","account","manage","notes"];
+const TITLES={home:["Terranova SMP","Private community"],about:["About","The server"],rules:["Rules","Be good, have fun"],f:["Application","Apply to join"],login:["Account","Sign in"],newpw:["Account","Create your password"],overview:["Overview","Your account"],account:["Account Settings","Manage your personal account"],manage:["Manage your server","Terranova SMP"],notes:["Notifications","Updates about your application"],done:["Application","Sent"]};
 // build elements with textContent only, so applicant text can never run as code
 function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null));return e}
 const card=(...k)=>el("div",{className:"card"},el("div",{className:"in"},...k));
@@ -166,12 +171,13 @@ b.hidden=false;b.style.visibility=ready?"visible":"";const s=myApp;
 b.dataset.go=staff?"manage":"f";b.disabled=!staff&&(s==="pending"||s==="approved");
 b.textContent=staff?"Manage your server":s==="pending"?"⏳ Pending, waiting for approval":s==="approved"?"✅ Application approved":s==="rejected"?"Apply again":"Apply to Join";
 b.style.opacity=b.disabled?".75":""})}
-function say(t){$("msg").textContent=t||"";$("msg").hidden=!t;if(t)scrollTo(0,0)}
+function say(t,bad){$("msg").className="card in"+(bad?" bad":"");$("msg").textContent=t||"";$("msg").hidden=!t;if(t)scrollTo(0,0)}
 function theme(v){try{v?localStorage.setItem("theme",v):v=localStorage.getItem("theme")}catch(e){}v=v||"dark";
 if(v==="system")v=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=v}
 function show(v){
 say("");$("menu").hidden=true;
-if(["f","overview","account","manage","notes"].includes(v)&&!user){after=v;v="login";if(!sb)say("Sign-in is not set up yet. Add your Supabase values to config.js.")}
+if(["f","overview","account","manage","notes","newpw"].includes(v)&&!user){after=v;v="login";if(!sb)say("Sign-in is not set up yet. Add your Supabase values to config.js.")}
+if(user&&pwNeeded(user)&&["f","overview","account","manage","notes"].includes(v))v="newpw";
 if(v==="manage"&&!staff)v="overview";
 let need=false,note="";if(v==="f"&&user&&(staff||myApp==="pending"||myApp==="approved")){note=staff?"You manage this server, so there is nothing to apply for.":"You already have an application ("+myApp+").";v="overview"}
 if(user&&!profile?.username&&["f","overview","manage","notes"].includes(v)){v="account";need=true}
@@ -184,9 +190,10 @@ function menu(){
 const items=user?[["overview","Overview"],["home","Terranova SMP"],["account","Account Settings"]]:[["home","Terranova SMP"],["login","Sign in"]];
 if(staff)items.push(["manage","Manage your server"]);
 const link=([v,t])=>el("button",{className:"item"+(v===current?" on":""),textContent:t,onclick:()=>show(v)});
-const foot=user?el("div",{className:"mfoot"},el("div",{className:"muser"},el("div",{className:"av2",textContent:name()[0].toUpperCase()}),el("div",{},el("b",{textContent:name()}),el("small",{textContent:user.email||""}),el("small",{textContent:role()+" · "+(user.app_metadata?.provider==="google"?"Signed in with Google":"Email account")}))),button("Log out",async()=>{await sb.auth.signOut();location.replace(location.pathname)},true)):null;
+const foot=user?el("div",{className:"mfoot"},el("div",{className:"muser"},el("div",{className:"av2",textContent:name()[0].toUpperCase()}),el("div",{},el("b",{textContent:name()}),el("small",{textContent:user.email||""}),el("small",{textContent:role()+" · "+("Email account")}))),button("Log out",async()=>{await sb.auth.signOut();location.replace(location.pathname)},true)):null;
 $("menu").replaceChildren(button("× Close",()=>$("menu").hidden=true,true),...items.map(link),...(foot?[foot]:[]));
 $("menu").hidden=false}
+const pwNeeded=u=>!!u&&(recovering||(!(u.identities||[]).some(i=>i.provider==="email")&&!u.user_metadata?.pw_set));
 const name=()=>profile?.username||user?.email||"";
 const role=()=>owner?"Owner":staff?"Staff member":"Member";
 async function load(u){
@@ -224,6 +231,7 @@ const save=button("Save changes",async()=>{
 const v=input.value.trim();if(!/^[A-Za-z0-9_]{3,16}$/.test(v))return say("Use 3–16 letters, numbers or _.");
 if(bad(v))return say("You can't use that username because it has swear or bad words.");
 save.disabled=true;const r=await sb.from("profiles").update({username:v}).eq("id",user.id);save.disabled=false;
+if(r.error&&/bad_words/.test(r.error.message||""))return say(BADMSG,true);
 if(r.error)return say(r.error.code==="23505"?"That username is taken.":/bad_words/.test(r.error.message||"")?"You can't use that username because it has swear or bad words.":"Could not save: "+(r.error.message||"")+" ["+(r.error.code||r.status)+"]");
 profile={username:v};if(first){show("overview");say("Username saved. Welcome, "+v+"!")}else{account();say("Username saved.")}});
 save.className="btn sm";save.prepend(ic("save"));
@@ -268,26 +276,36 @@ const lst=el("div",{},...list);let newest=true;
 const sortb=button("Sort: Newest first",()=>{newest=!newest;sortb.textContent="Sort: "+(newest?"Newest first":"Oldest first");[...list].sort((x,y)=>newest?y.dataset.t.localeCompare(x.dataset.t):x.dataset.t.localeCompare(y.dataset.t)).forEach(c=>lst.append(c))},true);sortb.className="btn ghost sm";
 parts.push(search,el("div",{className:"row"},...chips),el("div",{className:"acts",style:"margin:4px 0 10px"},sortb),lst,none)}
 else parts.push(el("p",{className:"mut",textContent:"No applications yet."}));
-const lg=await sb.from("activity_log").select("actor,action,target,at").order("at",{ascending:false}).limit(30);
-if(!lg.error&&lg.data)parts.push(card(el("h3",{textContent:"Recent activity"}),...(lg.data.length?lg.data.map(x=>el("p",{className:"logrow"},el("b",{textContent:x.actor}),document.createTextNode(" "+x.action+" "),el("b",{textContent:x.target}),el("small",{className:"mut",textContent:" · "+ago(x.at)}))):[el("p",{className:"mut",textContent:"Nothing yet. Approvals, rejections and deletions will show here."})])));
+const lg=await sb.from("activity_log").select("id,actor,action,target,at").order("at",{ascending:false}).limit(30);
+if(!lg.error&&lg.data){const rows=el("div",{});
+const draw=()=>{rows.replaceChildren(...(lg.data.length?lg.data.map(x=>{const row=el("p",{className:"logrow"},el("span",{},el("b",{textContent:x.actor}),document.createTextNode(" "+x.action+" "),el("b",{textContent:x.target}),el("small",{className:"mut",textContent:" · "+ago(x.at)})));
+if(owner){const d=el("button",{type:"button",className:"xdel",textContent:"Delete",onclick:async()=>{if(!confirm("Delete this activity?"))return;const r=await sb.from("activity_log").delete().eq("id",x.id);if(r.error)return say("Could not delete. Try again.");lg.data=lg.data.filter(y=>y.id!==x.id);draw();say("")}});row.append(d)}
+return row}):[el("p",{className:"mut",textContent:"Nothing yet. Approvals, rejections and deletions will show here."})]))};draw();
+const head=[el("h3",{textContent:"Recent activity"})];
+if(owner)head.push(el("div",{className:"acts",style:"margin:0 0 6px"},(()=>{const b=button("Clear all",async()=>{if(!lg.data.length||!confirm("Clear all recent activity?"))return;const r=await sb.from("activity_log").delete().in("id",lg.data.map(y=>y.id));if(r.error)return say("Could not clear. Try again.");lg.data=[];draw();say("")},true);b.className="btn ghost sm";return b})()));
+parts.push(card(...head,rows))}
 if(owner){
 const s=await sb.from("staff").select("email").order("email");
-const mail=el("input",{type:"email",placeholder:"staff@gmail.com",ariaLabel:"Staff Google email"});
-parts.push(card(el("h3",{textContent:"Staff team"}),el("p",{className:"mut",textContent:"Staff can read and review applications. They must use Continue with Google."}),
+const mail=el("input",{type:"email",placeholder:"staff@gmail.com",ariaLabel:"Staff email"});
+parts.push(card(el("h3",{textContent:"Staff team"}),el("p",{className:"mut",textContent:"Staff can read and review applications. They sign in with this email and a password."}),
 ...(s.data||[]).map(x=>el("div",{className:"row",style:"justify-content:space-between;align-items:center"},el("span",{textContent:x.email}),Object.assign(button("Remove",async()=>{if(!confirm("Remove "+x.email+" from staff?"))return;const d=await sb.from("staff").delete().eq("email",x.email);await manage();say(d.error?"Could not remove.":x.email+" was removed.")},true),{style:"flex:none;width:auto;margin:0;padding:10px 16px"}))),
-mail,button("Add staff",async()=>{const v=mail.value.trim().toLowerCase();if(!v.includes("@"))return say("Enter their Google email.");const x=await sb.from("staff").insert({email:v});await manage();if(x.error)say("Could not add that email.")})))}
+mail,button("Add staff",async()=>{const v=mail.value.trim().toLowerCase();if(!v.includes("@"))return say("Enter their email.");const x=await sb.from("staff").insert({email:v});await manage();if(x.error)say("Could not add that email.")})))}
 box.replaceChildren(...parts)}
 window.confirmStep=(who,d)=>confirm((d==="approved"?"Approve ":"Reject ")+who+"?");
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
 $("x").onclick=()=>show("home");
 $("burger").onclick=menu;
 $("bell").onclick=()=>show(current==="notes"?"overview":"notes");
-$("swap").onclick=()=>{signup=!signup;$("ulab").hidden=!signup;$("un").required=signup;$("lt").textContent=$("go").textContent=signup?"Create account":"Sign in";$("swap").textContent=signup?"I already have an account":"Create an account"};
-$("google").onclick=async()=>{if(!sb)return say("Sign-in is not set up yet.");const r=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(r.error)say(r.error.message)};
+$("swap").onclick=()=>{signup=!signup;$("ulab").hidden=!signup;$("un").required=signup;$("forgot").hidden=signup;$("lt").textContent=$("go").textContent=signup?"Create account":"Sign in";$("swap").textContent=signup?"I already have an account":"Create an account"};
+$("forgot").onclick=async()=>{if(!sb)return say("Sign-in is not set up yet.");const e=$("em").value.trim();if(!e)return say("Type your email above first.");const r=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});say(r.error?r.error.message:"If that email has an account, we sent a link to reset your password.")};
+$("npf").onsubmit=async e=>{e.preventDefault();const a=$("np1").value;if(a!==$("np2").value)return say("The two passwords don't match.");
+const r=await sb.auth.updateUser({password:a,data:{pw_set:true}});if(r.error)return say(r.error.message);
+recovering=false;$("npf").reset();await load(r.data.user);show(after||"overview")};
+if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")recovering=true});
 $("auth").onsubmit=async e=>{e.preventDefault();if(!sb)return say("Sign-in is not set up yet.");
 const email=$("em").value,password=$("pw").value;
 if(signup&&bad($("un").value))return say("You can't use that username because it has swear or bad words.");
-const r=signup?await sb.auth.signUp({email,password,options:{data:{username:$("un").value}}}):await sb.auth.signInWithPassword({email,password});
+const r=signup?await sb.auth.signUp({email,password,options:{data:{username:$("un").value,pw_set:true}}}):await sb.auth.signInWithPassword({email,password});
 if(r.error)return say(r.error.message);
 if(!r.data.session)return say("Check your email to confirm your account.");
 await load(r.data.user);$("auth").reset();show(after||"overview")};
@@ -295,12 +313,13 @@ $("f").onsubmit=async e=>{e.preventDefault();
 const f=$("f"),btn=f.querySelector("button.btn:not([type=button])");
 const fields=[...f.querySelectorAll("label")].map(l=>{const c=l.querySelector("input,select,textarea");return [l.firstChild.textContent.replace("*","").trim(),c.value.trim(),c.required]});
 if(fields.some(x=>x[2]&&!x[1]))return say("Please answer every question. Blank answers are not accepted.");
-if(fields.some(x=>bad(x[1])))return say(BADMSG);
+if(fields.some(x=>bad(x[1])))return say(BADMSG,true);
 const answers=fields.map(x=>[x[0],x[1]]);
 btn.disabled=true;
 const r=await sb.from("applications").insert({answers});
 btn.disabled=false;
-if(r.error)return say(r.error.code==="23505"?"You already have an application. Check its status in Overview.":/cooldown/.test(r.error.message||"")?"Please wait 1 minute before applying again.":/bad_words/.test(r.error.message||"")?BADMSG:r.error.code==="23514"?"Please answer every question. Blank answers are not accepted.":"Not sent. Please try again.");
+if(r.error&&/bad_words/.test(r.error.message||""))return say(BADMSG,true);
+if(r.error)return say(r.error.code==="23505"?"You already have an application. Check its status in Overview.":/cooldown/.test(r.error.message||"")?"Please wait 1 minute before applying again.":r.error.code==="23514"?"Please answer every question. Blank answers are not accepted.":"Not sent. Please try again.");
 f.reset();myApp="pending";syncApply();show("done")};
 theme();syncApply();
 (async()=>{try{if(sb){const back=/[?&]code=|access_token=/.test(location.search+location.hash);const r=await sb.auth.getSession();if(r.data.session){await load(r.data.session.user);if(back){history.replaceState(null,"",location.pathname);show(after||"overview")}}}}catch(e){}ready=true;syncApply()})();
