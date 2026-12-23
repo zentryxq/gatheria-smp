@@ -238,7 +238,7 @@ if(x.error){err.textContent="Not done: "+x.error.message;err.hidden=false;return
 await manage();say(who+"'s application was deleted. They were notified and can apply again.")});go.className="btn danger sm";
 const panel=el("div",{className:"rpanel",hidden:true},el("p",{className:"mut",textContent:"This deletes "+who+"'s application and sends them a notification so they can apply again."}),reason,err,el("div",{className:"acts"},go,Object.assign(button("Cancel",()=>{panel.hidden=true},true),{className:"btn ghost sm"})));
 const rb=button("Delete & reapply",()=>{panel.hidden=!panel.hidden},true);rb.className="btn ghost rb";
-const c=card(el("div",{className:"arow"},el("details",{},el("summary",{textContent:who+" · "+a.status.toUpperCase()}),dl,a.status==="pending"?el("div",{className:"row"},button("Approve",act("approved")),button("Reject",act("rejected"),true)):null),rb),panel);c.dataset.s=a.status;c.dataset.w=(a.answers||[]).slice(0,3).map(q=>String(q[1]||"")).join(" ").toLowerCase();return c});
+const c=card(el("div",{className:"arow"},el("details",{},el("summary",{textContent:who+" · "+a.status.toUpperCase()}),dl,a.status==="pending"?el("div",{className:"row"},button("Approve",act("approved")),button("Reject",act("rejected"),true)):null),owner?rb:null),owner?panel:null);c.dataset.s=a.status;c.dataset.w=(a.answers||[]).slice(0,3).map(q=>String(q[1]||"")).join(" ").toLowerCase();return c});
 const parts=[el("div",{className:"stats"},...["pending","approved","rejected"].map(s=>card(el("small",{className:"mut",textContent:s}),el("div",{className:"price",textContent:count(s)})))),
 el("h2",{textContent:"Applications"})];
 if(list.length){
