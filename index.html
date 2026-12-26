@@ -89,7 +89,7 @@ summary{cursor:pointer;font-weight:600}
 <p class="tag">ABOUT THE SERVER</p><h2>Terranova SMP</h2>
 <p>A private, application-based whitelist SMP that stays close to vanilla.</p>
 <h3>What we offer</h3><ul><li>Vanilla-friendly survival</li><li>No economy or MMORPG-style plugins</li><li>Whitelisted members only</li></ul>
-<h3>How to join</h3><ol><li>Fill in the application.</li><li>Join our Discord and watch for your interview schedule.</li><li>After you pass the interview, your status changes to <b>Approved</b>.</li><li>Open a <b>Payment</b> ticket in Discord to send your GCash contribution. It goes toward hosting.</li><li>Get whitelisted and play.</li></ol>
+<h3>How to join</h3><ol><li>Fill in the application.</li><li>Join our Discord and watch for your interview schedule.</li><li>After you pass the interview, your status changes to <b>Approved</b>.</li><li>Open a <b>Payment</b> ticket in Discord to pay your monthly contribution (₱75–85) through GCash. It goes toward hosting.</li><li>Get whitelisted and play.</li></ol>
 <h3>FAQ</h3><div class="faq">
 <details><summary>How much does it cost?</summary><p class="mut">A monthly contribution of ₱75–85, paid through GCash. It goes toward hosting.</p></details>
 <details><summary>Do I need Discord?</summary><p class="mut">Yes. Interviews are announced in Discord, and you open a Payment ticket there after you are approved.</p></details>
@@ -217,7 +217,7 @@ async function overview(){
 const r=await sb.from("applications").select("status,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(1);
 const a=r.data?.[0];
 $("overview").replaceChildren(card(el("h3",{textContent:"📜 Application rules"}),el("ol",{style:"margin:8px 0 0;padding-left:20px"},...RULES.map(x=>el("li",{textContent:x})))),el("h1",{},"Welcome back, ",el("span",{className:"plain",textContent:name()})),el("div",{className:"stripe"}),
-staff?"":card(el("h3",{textContent:"Your application"}),el("p",{textContent:r.error?"Could not load it. Try again.":!a?"You have not applied yet.":a.status==="pending"?"⏳ Pending, waiting for approval":a.status==="approved"?"✅ Approved! Open a Payment ticket in our Discord to get whitelisted.":"Not approved. You can apply again."}),a?.status==="approved"?el("a",{className:"btn ghost",href:"https://discord.gg/QVyxF2kuSM",target:"_blank",rel:"noopener",textContent:"Join our Discord"}):null,(!a||a.status==="rejected")?button("Apply to Join",()=>show("home")):null),
+staff?"":card(el("h3",{textContent:"Your application"}),el("p",{textContent:r.error?"Could not load it. Try again.":!a?"You have not applied yet.":a.status==="pending"?"⏳ Pending, waiting for approval":a.status==="approved"?"✅ Approved! Open a Payment ticket in our Discord to pay your monthly contribution (₱75–85) and get whitelisted.":"Not approved. You can apply again."}),a?.status==="approved"?el("a",{className:"btn ghost",href:"https://discord.gg/QVyxF2kuSM",target:"_blank",rel:"noopener",textContent:"Join our Discord"}):null,(!a||a.status==="rejected")?button("Apply to Join",()=>show("home")):null),
 staff?card(el("h3",{textContent:"Terranova SMP"}),button("Manage your server",()=>show("manage"))):"")}
 function account(){
 const first=!profile?.username;let editing=first,changing=false;
